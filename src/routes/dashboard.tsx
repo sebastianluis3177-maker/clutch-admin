@@ -2,11 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Download, Instagram, Mail, Trash2 } from "lucide-react";
+import { Download, ExternalLink, Instagram, Mail, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminGate, type TeamRole } from "@/components/admin/AdminGate";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { ProductsPanel, teamProductsQuery } from "@/components/admin/ProductsPanel";
+import { MockupsGallery } from "@/components/admin/MockupsGallery";
 import { money, orderStatuses } from "@/lib/shop";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,6 +47,58 @@ const messagesQuery = {
 };
 
 const igUrl = (h: string) => `https://ig.me/m/${h.replace(/^@/, "").trim()}`;
+
+/** Quick links — the places the CLUTCH admin jumps to most. The CLUTCH Admin
+ *  space is a Muse space in the sidebar, so it has no public web link; its
+ *  tile tells you where to open it instead of linking nowhere. */
+const quickLinks = [
+  { label: "Live site", sub: "clutchbuiltdifferent.com", href: "https://www.clutchbuiltdifferent.com" },
+  { label: "Instagram", sub: "@clutchny1", href: "https://www.instagram.com/clutchny1" },
+  { label: "TikTok", sub: "@clutchnewyork6", href: "https://www.tiktok.com/@clutchnewyork6" },
+  { label: "Mockups", sub: "filterable gallery", href: "/mockups", internal: true },
+  { label: "Lovable project", sub: "Clutch Drop Studio", href: "https://lovable.dev/projects/10ecb28a-cae4-4426-b693-3a15291f2875" },
+  { label: "GitHub", sub: "clutch-admin repo", href: "https://github.com/sebastianluis3177-maker/clutch-admin" },
+  { label: "Tapstitch", sub: "tapstitch.com", href: "https://www.tapstitch.com" },
+];
+
+function QuickLinks() {
+  return (
+    <div className="rounded-xl border border-border bg-card p-4">
+      <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Quick links</p>
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        {quickLinks.map((l) => (
+          l.internal ? (
+            <a key={l.label} href={l.href} className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-secondary/60">
+              <span className="flex items-center gap-1 font-semibold">{l.label}</span>
+              <span className="block truncate text-xs text-muted-foreground">{l.sub}</span>
+            </a>
+          ) : (
+            <a key={l.label} href={l.href} target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-secondary/60">
+              <span className="flex items-center gap-1 font-semibold">{l.label} <ExternalLink className="h-3 w-3 text-muted-foreground" /></span>
+              <span className="block truncate text-xs text-muted-foreground">{l.sub}</span>
+            </a>
+          )
+        ))}
+        <button
+          type="button"
+          onClick={() => toast.info("Google Drive isn't connected yet — connect it and the CLUTCH Drive / Mockups link will be filled in here.")}
+          className="rounded-lg border border-dashed border-border px-3 py-2 text-left text-sm hover:bg-secondary/60"
+        >
+          <span className="flex items-center gap-1 font-semibold">CLUTCH Drive / Mockups</span>
+          <span className="block truncate text-xs text-muted-foreground">Pending Drive connection</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => toast.info("The CLUTCH Admin space lives in your Muse sidebar — open it from there.")}
+          className="rounded-lg border border-border px-3 py-2 text-left text-sm hover:bg-secondary/60"
+        >
+          <span className="flex items-center gap-1 font-semibold">CLUTCH Admin space <ExternalLink className="h-3 w-3 text-muted-foreground" /></span>
+          <span className="block truncate text-xs text-muted-foreground">Muse space · sidebar</span>
+        </button>
+      </div>
+    </div>
+  );
+}
 const statusColor: Record<string, string> = {
   pending: "bg-accent/20 text-accent", paid: "bg-chart-2/20 text-chart-2", shipped: "bg-chart-3/30 text-foreground",
   delivered: "bg-secondary text-muted-foreground", cancelled: "bg-destructive/20 text-destructive",
@@ -78,15 +131,18 @@ function Dashboard({ role }: { role: TeamRole }) {
             </div>
           ))}
         </div>
+        <QuickLinks />
         <Tabs defaultValue="orders">
           <TabsList>
             <TabsTrigger value="orders">Orders</TabsTrigger>
             <TabsTrigger value="messages">Messages</TabsTrigger>
             <TabsTrigger value="products">Products</TabsTrigger>
+            <TabsTrigger value="mockups">Mockups</TabsTrigger>
           </TabsList>
           <TabsContent value="orders" className="mt-4"><Orders orders={orders} /></TabsContent>
           <TabsContent value="messages" className="mt-4"><Messages messages={messages} /></TabsContent>
           <TabsContent value="products" className="mt-4"><ProductsPanel /></TabsContent>
+          <TabsContent value="mockups" className="mt-4"><MockupsGallery /></TabsContent>
         </Tabs>
       </main>
     </div>

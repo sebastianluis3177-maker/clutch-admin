@@ -49,6 +49,7 @@ function Editor({ role }: { role: TeamRole }) {
   const [saving, setSaving] = useState(false);
   const [dragKey, setDragKey] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => { if (data && !draft) setDraft(data); }, [data, draft]);
   if (!draft) return <div className="p-10 text-muted-foreground">Loading…</div>;
@@ -94,6 +95,8 @@ function Editor({ role }: { role: TeamRole }) {
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
         <AdminNav role={role} />
         <div className="flex items-center gap-2">
+          <Button size="sm" variant={showPreview ? "secondary" : "outline"} className="lg:hidden" onClick={() => setShowPreview(!showPreview)}><Eye className="h-4 w-4" /> {showPreview ? "Edit" : "Preview"}</Button>
+          <a href="https://www.clutchbuiltdifferent.com" target="_blank" rel="noreferrer"><Button size="sm" variant="outline">View live site</Button></a>
           <Button variant="ghost" size="sm" onClick={() => { if (confirm("Reset everything to the original site?")) setDraft(defaultContent); }}>Reset all</Button>
           <Button variant="outline" size="sm" disabled={!dirty} onClick={() => data && setDraft(data)}>Discard</Button>
           <Button size="sm" disabled={!dirty || saving} onClick={save}>{saving ? "Publishing…" : dirty ? "Publish" : "Published"}</Button>
@@ -123,7 +126,8 @@ function Editor({ role }: { role: TeamRole }) {
             <button key={k} onClick={() => setSel({ kind: "theme", key: k })} className={`block w-full rounded-md px-2 py-1.5 text-left text-sm ${sel.key === k ? "bg-secondary font-semibold" : "hover:bg-secondary/60"}`}>{labelize(k)}</button>
           ))}
         </aside>
-        <main className="space-y-3 overflow-y-auto p-4">
+        <main className={`space-y-3 overflow-y-auto p-4 ${showPreview ? "hidden lg:block" : ""}`}>
+          <p className="text-xs text-muted-foreground">Visual editor — drag sections in the left list to reorder, edit the text and upload a photo here, watch it live in the preview, then hit Publish to save it to the site.</p>
           <h2 className="text-xl font-black">{sel.kind === "theme" ? labelize(sel.key) : nameOf(sel.key)}</h2>
           {sel.kind === "theme" ? (
             <FieldEditor name={sel.key} value={draft[sel.key] as never} onChange={(v) => setDraft({ ...draft, [sel.key]: v } as SiteContent)} />
@@ -137,12 +141,21 @@ function Editor({ role }: { role: TeamRole }) {
                   setDraft({ ...draft, customBlocks: draft.customBlocks.map((b) => b.id === custom.id ? { ...b, kicker: o["kicker"] ?? "", title: o["title"] ?? "", body: o["body"] ?? "", image: o["url"] ?? "", buttonLabel: o["buttonLabel"] ?? "", buttonUrl: o["buttonLink"] ?? "" } : b) });
                 }} />
               <p className="text-xs text-muted-foreground">"Link" is the section's photo — upload one or paste an image link.</p>
-              <Button variant="outline" size="sm" onClick={() => deleteCustom(custom.id)}><Trash2 className="h-4 w-4" /> Delete section</Button>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" size="sm" onClick={() => {
+                  const copy = { ...custom, id: `custom-${Math.random().toString(36).slice(2, 8)}`, title: `${custom.title} (copy)` };
+                  const at = draft.order.indexOf(custom.id) + 1;
+                  const order = [...draft.order]; order.splice(at, 0, copy.id);
+                  setDraft({ ...draft, order, customBlocks: [...draft.customBlocks, copy] });
+                  setSel({ kind: "section", key: copy.id });
+                }}>Duplicate section</Button>
+                <Button variant="outline" size="sm" onClick={() => deleteCustom(custom.id)}><Trash2 className="h-4 w-4" /> Delete section</Button>
+              </div>
             </>
           ) : null}
           {sel.key === "product" && <p className="text-xs text-muted-foreground">Products, prices, photos and stock are managed in Dashboard → Products.</p>}
         </main>
-        <section className="hidden min-h-0 flex-col border-l border-border bg-secondary/40 p-3 lg:flex">
+        <section className={`${showPreview ? "flex" : "hidden"} min-h-0 flex-col border-l border-border bg-secondary/40 p-3 lg:flex`}>
           <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
             <span>Live preview — changes show as you type. Hit Publish to go live.</span>
             <div className="flex gap-1">

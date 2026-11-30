@@ -11,6 +11,7 @@ export function AdminNav({ role }: { role: TeamRole }) {
       <nav className="flex gap-1 text-sm">
         <Link to="/dashboard" className={cls} activeProps={active}>Dashboard</Link>
         <Link to="/admin" className={cls} activeProps={active}>Website editor</Link>
+        <Link to="/mockups" className={cls} activeProps={active}>Mockups</Link>
         <Link to="/studio" className={cls} activeProps={active}>Design studio</Link>
         {role === "admin" && <Link to="/team" className={cls} activeProps={active}>Team</Link>}
       </nav>
