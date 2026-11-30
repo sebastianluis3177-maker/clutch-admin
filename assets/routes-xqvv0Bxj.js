@@ -1,0 +1,1 @@
+import{C as e}from"./index-CQrCOdbl.js";var t=e();function n(){return(0,t.jsx)(`div`,{className:`flex min-h-screen items-center justify-center bg-background px-4`,children:(0,t.jsx)(`a`,{href:`/admin`,className:`inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground`,children:`Go to admin`})})}export{n as component};
