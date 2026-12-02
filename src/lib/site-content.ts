@@ -63,6 +63,9 @@ export type SiteContent = {
   faq: { title: string; items: { q: string; a: string }[] };
   instagram: string;
   footer: string;
+  /** Discount codes, managed in the admin (Dashboard → Codes). The checkout
+   *  RPC does not apply a code automatically yet — see AdminPanels. */
+  discountCodes: { code: string; percent: number; active: boolean }[];
 };
 
 export const defaultContent: SiteContent = {
@@ -156,6 +159,7 @@ export const defaultContent: SiteContent = {
   },
   instagram: "https://www.instagram.com/clutchny1/",
   footer: "CLUTCH — Built Different. Upper East Side, NYC.",
+  discountCodes: [{ code: "CLUTCH10", percent: 10, active: true }],
 };
 
 function isObj(v: unknown): v is Record<string, unknown> {

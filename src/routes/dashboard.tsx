@@ -8,6 +8,7 @@ import { AdminGate, type TeamRole } from "@/components/admin/AdminGate";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { ProductsPanel, teamProductsQuery } from "@/components/admin/ProductsPanel";
 import { MockupsGallery } from "@/components/admin/MockupsGallery";
+import { AddOrderForm, CustomersTab, DiscountCodesTab, MoneyTab, OrderAlerts, QueueBoard, StockAlerts } from "@/components/admin/AdminPanels";
 import { money, orderStatuses } from "@/lib/shop";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,14 +80,14 @@ function QuickLinks() {
             </a>
           )
         ))}
-        <button
-          type="button"
-          onClick={() => toast.info("Google Drive isn't connected yet — connect it and the CLUTCH Drive / Mockups link will be filled in here.")}
-          className="rounded-lg border border-dashed border-border px-3 py-2 text-left text-sm hover:bg-secondary/60"
-        >
-          <span className="flex items-center gap-1 font-semibold">CLUTCH Drive / Mockups</span>
-          <span className="block truncate text-xs text-muted-foreground">Pending Drive connection</span>
-        </button>
+        <a href="https://drive.google.com/drive/folders/1FHlRetusMNvCidZ5tZ2M74VxrKzTY_lf" target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-secondary/60">
+          <span className="flex items-center gap-1 font-semibold">CLUTCH Drive — Mockups <ExternalLink className="h-3 w-3 text-muted-foreground" /></span>
+          <span className="block truncate text-xs text-muted-foreground">49 mockups · Drive folder</span>
+        </a>
+        <a href="https://docs.google.com/spreadsheets/d/1NQwbXieUPZ5NYoDFY6alydSWTxWqC2g1/edit?usp=drivesdk&ouid=117677574153581821126&rtpof=true&sd=true" target="_blank" rel="noreferrer" className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-secondary/60">
+          <span className="flex items-center gap-1 font-semibold">Mockups list <ExternalLink className="h-3 w-3 text-muted-foreground" /></span>
+          <span className="block truncate text-xs text-muted-foreground">Filterable list · spreadsheet</span>
+        </a>
         <button
           type="button"
           onClick={() => toast.info("The CLUTCH Admin space lives in your Muse sidebar — open it from there.")}
@@ -109,11 +110,14 @@ function Dashboard({ role }: { role: TeamRole }) {
   const { data: messages = [] } = useQuery(messagesQuery);
   const { data: products = [] } = useQuery(teamProductsQuery);
   const paid = orders.filter((o) => ["paid", "shipped", "delivered"].includes(o.status));
+  const lowStock = products.reduce((n, p) => n + p.sizes.filter((s) => (Number(s.stock) || 0) <= 2).length, 0);
   const stats = [
     { label: "Orders", value: String(orders.filter((o) => o.status !== "cancelled").length) },
     { label: "Waiting for payment", value: String(orders.filter((o) => o.status === "pending").length) },
     { label: "Money in", value: money(paid.reduce((n, o) => n + o.total_cents, 0)) },
+    { label: "Money owed", value: money(orders.filter((o) => o.status === "pending").reduce((n, o) => n + o.total_cents, 0)) },
     { label: "New messages", value: String(messages.filter((m) => m.status === "new").length) },
+    { label: "Low-stock sizes", value: String(lowStock) },
     { label: "Stock left", value: String(products.reduce((n, p) => n + p.sizes.reduce((m, s) => m + (Number(s.stock) || 0), 0), 0)) },
   ];
   return (
@@ -123,7 +127,7 @@ function Dashboard({ role }: { role: TeamRole }) {
         <Button variant="ghost" size="sm" onClick={() => supabase.auth.signOut()}>Sign out</Button>
       </header>
       <main className="mx-auto max-w-6xl space-y-6 p-5">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
           {stats.map((s) => (
             <div key={s.label} className="rounded-xl border border-border bg-card p-4">
               <p className="text-xs text-muted-foreground">{s.label}</p>
@@ -132,17 +136,31 @@ function Dashboard({ role }: { role: TeamRole }) {
           ))}
         </div>
         <QuickLinks />
+        <StockAlerts products={products} />
         <Tabs defaultValue="orders">
-          <TabsList>
+          <TabsList className="flex flex-wrap">
             <TabsTrigger value="orders">Orders</TabsTrigger>
             <TabsTrigger value="messages">Messages</TabsTrigger>
             <TabsTrigger value="products">Products</TabsTrigger>
             <TabsTrigger value="mockups">Mockups</TabsTrigger>
+            <TabsTrigger value="money">Money</TabsTrigger>
+            <TabsTrigger value="customers">Customers</TabsTrigger>
+            <TabsTrigger value="codes">Codes</TabsTrigger>
           </TabsList>
-          <TabsContent value="orders" className="mt-4"><Orders orders={orders} /></TabsContent>
+          <TabsContent value="orders" className="mt-4">
+            <div className="space-y-4">
+              <OrderAlerts orders={orders} />
+              <QueueBoard orders={orders} />
+              <AddOrderForm products={products} />
+              <Orders orders={orders} />
+            </div>
+          </TabsContent>
           <TabsContent value="messages" className="mt-4"><Messages messages={messages} /></TabsContent>
           <TabsContent value="products" className="mt-4"><ProductsPanel /></TabsContent>
           <TabsContent value="mockups" className="mt-4"><MockupsGallery /></TabsContent>
+          <TabsContent value="money" className="mt-4"><MoneyTab orders={orders} /></TabsContent>
+          <TabsContent value="customers" className="mt-4"><CustomersTab orders={orders} /></TabsContent>
+          <TabsContent value="codes" className="mt-4"><DiscountCodesTab /></TabsContent>
         </Tabs>
       </main>
     </div>

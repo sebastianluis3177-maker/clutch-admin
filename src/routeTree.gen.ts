@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FullTimeJobRouteImport } from './routes/full-time-job'
 import { Route as MockupsRouteImport } from './routes/mockups'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TeamRouteImport } from './routes/team'
@@ -29,6 +30,11 @@ const AdminRoute = AdminRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullTimeJobRoute = FullTimeJobRouteImport.update({
+  id: '/full-time-job',
+  path: '/full-time-job',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MockupsRoute = MockupsRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/full-time-job': typeof FullTimeJobRoute
   '/mockups': typeof MockupsRoute
   '/studio': typeof StudioRoute
   '/team': typeof TeamRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/full-time-job': typeof FullTimeJobRoute
   '/mockups': typeof MockupsRoute
   '/studio': typeof StudioRoute
   '/team': typeof TeamRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
+  '/full-time-job': typeof FullTimeJobRoute
   '/mockups': typeof MockupsRoute
   '/studio': typeof StudioRoute
   '/team': typeof TeamRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/dashboard' | '/mockups' | '/studio' | '/team'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/dashboard'
+    | '/full-time-job'
+    | '/mockups'
+    | '/studio'
+    | '/team'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/dashboard' | '/mockups' | '/studio' | '/team'
+  to:
+    | '/'
+    | '/admin'
+    | '/dashboard'
+    | '/full-time-job'
+    | '/mockups'
+    | '/studio'
+    | '/team'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/dashboard'
+    | '/full-time-job'
     | '/mockups'
     | '/studio'
     | '/team'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   DashboardRoute: typeof DashboardRoute
+  FullTimeJobRoute: typeof FullTimeJobRoute
   MockupsRoute: typeof MockupsRoute
   StudioRoute: typeof StudioRoute
   TeamRoute: typeof TeamRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-time-job': {
+      id: '/full-time-job'
+      path: '/full-time-job'
+      fullPath: '/full-time-job'
+      preLoaderRoute: typeof FullTimeJobRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mockups': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   DashboardRoute: DashboardRoute,
+  FullTimeJobRoute: FullTimeJobRoute,
   MockupsRoute: MockupsRoute,
   StudioRoute: StudioRoute,
   TeamRoute: TeamRoute,
