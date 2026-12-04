@@ -163,7 +163,10 @@ export function AddOrderForm({ products }: { products: Product[] }) {
   const [name, setName] = useState("");
   const [instagram, setInstagram] = useState("");
   const [email, setEmail] = useState("");
-  const [productId, setProductId] = useState(products[0]?.id ?? "");
+  // Only active products can be ordered: place_order rejects hidden ones
+  // with "Product not available". Hidden products must not appear here.
+  const activeProducts = products.filter((p) => p.active);
+  const [productId, setProductId] = useState(activeProducts[0]?.id ?? "");
   const [size, setSize] = useState("");
   const [delivery, setDelivery] = useState<"ship" | "pickup">("ship");
   const [address, setAddress] = useState("");
@@ -171,7 +174,17 @@ export function AddOrderForm({ products }: { products: Product[] }) {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<{ number: number; total: number } | null>(null);
 
-  const product = products.find((p) => p.id === productId) ?? products[0];
+  // Products load async, so the first render has none — re-sync the
+  // selection once they arrive instead of keeping the empty initial id.
+  useEffect(() => {
+    if (!activeProducts.some((p) => p.id === productId)) {
+      setProductId(activeProducts[0]?.id ?? "");
+      setSize("");
+    }
+  }, [products, productId]);
+
+  const product = activeProducts.find((p) => p.id === productId) ?? activeProducts[0];
+  const hiddenCount = products.length - activeProducts.length;
   const sizes = (product?.sizes ?? []).filter((s) => (Number(s.stock) || 0) > 0);
   const total =
     product == null
@@ -193,7 +206,14 @@ export function AddOrderForm({ products }: { products: Product[] }) {
       _pay_method: "Greenlight", _note: note.trim(),
     });
     setBusy(false);
-    if (error) { toast.error(error.message); return; }
+    if (error) {
+      toast.error(
+        error.message === "Product not available"
+          ? "That product is hidden \u2014 turn on \u201cShow on site\u201d in Dashboard \u2192 Products, save, then try again."
+          : error.message,
+      );
+      return;
+    }
     const row = (data as { order_number: number; total_cents: number }[] | null)?.[0];
     setDone({ number: row?.order_number ?? 0, total: row?.total_cents ?? total });
     await qc.invalidateQueries({ queryKey: ["orders"] });
@@ -219,14 +239,16 @@ export function AddOrderForm({ products }: { products: Product[] }) {
         <div className="space-y-1"><label className="text-xs font-semibold text-muted-foreground">Email (if no IG)</label><Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@email.com" /></div>
         <div className="space-y-1"><label className="text-xs font-semibold text-muted-foreground">Product</label>
           <select aria-label="Product" value={product?.id ?? ""} onChange={(e) => { setProductId(e.target.value); setSize(""); }} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm">
-            {products.map((p) => <option key={p.id} value={p.id}>{p.name} — {p.price_cents ? money(p.price_cents) : "Price TBD"}</option>)}
+            {activeProducts.map((p) => <option key={p.id} value={p.id}>{p.name} — {p.price_cents ? money(p.price_cents) : "Price TBD"}</option>)}
           </select>
+          {hiddenCount > 0 && <p className="text-xs text-muted-foreground">{hiddenCount} hidden product{hiddenCount > 1 ? "s" : ""} not listed — turn on “Show on site” in Products to order {hiddenCount > 1 ? "them" : "it"}.</p>}
         </div>
         <div className="space-y-1"><label className="text-xs font-semibold text-muted-foreground">Size</label>
           <select aria-label="Size" value={size} onChange={(e) => setSize(e.target.value)} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm">
             <option value="">Pick a size</option>
             {sizes.map((s) => <option key={s.size} value={s.size}>{s.size} ({s.stock} left)</option>)}
           </select>
+          {product && sizes.length === 0 && <p className="text-xs text-muted-foreground">No sizes in stock for this product — add stock in Products.</p>}
         </div>
         <div className="space-y-1"><label className="text-xs font-semibold text-muted-foreground">Delivery</label>
           <select aria-label="Delivery" value={delivery} onChange={(e) => setDelivery(e.target.value as "ship" | "pickup")} className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm">
