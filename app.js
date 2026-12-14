@@ -95,6 +95,15 @@ let localMoney = LS.get("money", []);
 let localCustomers = LS.get("customers", null) || CLUTCH_EXPORT.customers.map(c => ({ ...c }));
 let localCodes = LS.get("codes", null) || CLUTCH_EXPORT.discount_codes.map(c => ({ ...c }));
 let stockOverrides = LS.get("stock", {}); // { productId: { size: qty } } — shorts tick down locally
+const DROP002_CANDIDATES = CLUTCH_EXPORT.store_facts.drop002_votes || ["The 6 Train", "The Anthora Cup", "The Locals"];
+const DROP002_DEFAULT_TASKS = [
+  "Pick the winning concept",
+  "Lock product, colorway, and size range",
+  "Source or create a mockup",
+  "Confirm price, quantity, and supplier",
+  "Set an announcement date"
+];
+let drop002 = LS.get("drop002", { status: "Concept selection", selectedConcept: "", notes: "", tasks: {} });
 for (const pid of Object.keys(stockOverrides)) {
   const p = products.find(x => String(x.id) === pid);
   if (p && p.stock) p.stock = { ...p.stock, ...stockOverrides[pid] };
@@ -153,6 +162,30 @@ function lowStock() {
     }
   }
   return out;
+}
+
+function renderDropPlan() {
+  const status = drop002.status || "Concept selection";
+  $("#stat-drop-stage").textContent = status === "Concept selection" ? "Plan" : status;
+  $("#drop002-status-badge").textContent = status;
+  $("#drop002-status").value = status;
+  $("#drop002-notes").value = drop002.notes || "";
+  $("#drop002-candidates").innerHTML = DROP002_CANDIDATES.map(candidate => {
+    const selected = drop002.selectedConcept === candidate;
+    return `<label class="candidate ${selected ? "selected" : ""}"><input type="radio" name="drop002-concept" value="${esc(candidate)}" ${selected ? "checked" : ""}>` +
+      `<span><b>${esc(candidate)}</b><small>Saved concept vote</small></span></label>`;
+  }).join("");
+  $("#drop002-tasks").innerHTML = DROP002_DEFAULT_TASKS.map((task, i) =>
+    `<label class="task"><input type="checkbox" data-drop-task="${i}" ${drop002.tasks && drop002.tasks[i] ? "checked" : ""}><span>${esc(task)}</span></label>`).join("");
+  document.querySelectorAll("[name=drop002-concept]").forEach(input => input.addEventListener("change", () => {
+    drop002.selectedConcept = input.value;
+    LS.set("drop002", drop002);
+    renderDropPlan();
+  }));
+  document.querySelectorAll("[data-drop-task]").forEach(input => input.addEventListener("change", () => {
+    drop002.tasks = { ...(drop002.tasks || {}), [input.getAttribute("data-drop-task")]: input.checked };
+    LS.set("drop002", drop002);
+  }));
 }
 
 function renderDashboard() {
@@ -272,7 +305,7 @@ function renderMockups() {
 
 function renderAll() {
   renderDashboard(); renderQueue(); renderStock(); renderMoney();
-  renderCustomers(); renderCodes(); renderFullTimeJob(); renderMockups();
+  renderCustomers(); renderCodes(); renderFullTimeJob(); renderMockups(); renderDropPlan();
 }
 
 /* ---- Forms ---- */
@@ -402,16 +435,35 @@ function exportMoneyCSV() {
   URL.revokeObjectURL(a.href);
 }
 
+function exportAdminSnapshot() {
+  const snapshot = {
+    exported_at: new Date().toISOString(),
+    drop002,
+    orders: localOrders,
+    money: localMoney,
+    customers: localCustomers,
+    discount_codes: localCodes,
+    stock_overrides: stockOverrides
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }));
+  a.download = "clutch-admin-snapshot.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 /* ---- Tabs + boot ---- */
 function initTabs() {
+  const activate = tab => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
+    document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
+  };
   document.querySelectorAll("nav.tabs button").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll("section.tab").forEach(s => s.classList.remove("active"));
-      btn.classList.add("active");
-      $("#tab-" + btn.getAttribute("data-tab")).classList.add("active");
+      activate(btn.getAttribute("data-tab"));
     });
   });
+  document.querySelectorAll("[data-go-tab]").forEach(btn => btn.addEventListener("click", () => activate(btn.getAttribute("data-go-tab"))));
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -431,5 +483,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#customer-form").addEventListener("submit", submitCustomer);
   $("#code-form").addEventListener("submit", submitCode);
   $("#export-csv").addEventListener("click", exportMoneyCSV);
+  $("#save-drop002").addEventListener("click", () => {
+    drop002.status = $("#drop002-status").value;
+    drop002.notes = $("#drop002-notes").value.trim();
+    LS.set("drop002", drop002);
+    $("#drop002-save-state").textContent = "Saved just now";
+    renderDropPlan();
+  });
+  $("#export-snapshot").addEventListener("click", exportAdminSnapshot);
   renderAll();
 });

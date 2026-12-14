@@ -16,6 +16,7 @@
 
 <nav class="tabs">
   <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="drop002">Drop 002 Plan</button>
   <button data-tab="orders">Orders / Add Order</button>
   <button data-tab="stock">Stock</button>
   <button data-tab="money">Money</button>
@@ -36,12 +37,57 @@
       <div class="card"><div class="big" id="stat-spent">$0.00</div><div class="label">Money spent</div></div>
       <div class="card"><div class="big" id="stat-shorts">30</div><div class="label">Drop 001 shorts in stock</div></div>
       <div class="card"><div class="big" id="stat-customers">3</div><div class="label">Customers</div></div>
+      <div class="card alert"><div class="big" id="stat-drop-stage">Plan</div><div class="label">Drop 002 stage</div></div>
+    </div>
+    <div class="dashboard-actions">
+      <button class="primary" data-go-tab="drop002">Open Drop 002 plan</button>
+      <button class="ghost" data-go-tab="orders">Add an order</button>
+      <button class="ghost" data-go-tab="stock">Review stock</button>
     </div>
     <h3>Stock alerts (fires at 2 left per size)</h3>
     <div id="low-stock"></div>
     <h3>Orders queue — latest</h3>
     <div id="dash-orders"></div>
     <p class="note">Checkout is Greenlight only, via DM @clutchny1. No Cash App, no cash, no Stripe. Discount / gift-card codes are taken off by hand in the DM.</p>
+  </section>
+
+  <section class="tab" id="tab-drop002">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">NEXT RELEASE · PLANNING ONLY</p>
+        <h2>Drop 002 plan</h2>
+        <p class="note">This workspace records the three concepts already saved in the store export. Product, price, quantity, supplier, and launch date stay TBD until they are confirmed.</p>
+      </div>
+      <span class="badge" id="drop002-status-badge">Concept selection</span>
+    </div>
+    <div class="drop-plan-grid">
+      <div class="plan-panel">
+        <h3>Concept shortlist</h3>
+        <p class="note">Choose a working direction when ready. This does not publish anything.</p>
+        <div id="drop002-candidates" class="candidate-list"></div>
+      </div>
+      <div class="plan-panel">
+        <h3>Decision notes</h3>
+        <label>Working status
+          <select id="drop002-status">
+            <option>Concept selection</option>
+            <option>Mockup needed</option>
+            <option>Product details needed</option>
+            <option>Ready to announce</option>
+            <option>On hold</option>
+          </select>
+        </label>
+        <label class="stacked-label">Notes <textarea id="drop002-notes" rows="6" placeholder="Record the decision, open questions, or what to ask next."></textarea></label>
+        <button class="primary" id="save-drop002" type="button">Save plan notes</button>
+        <span class="save-state note" id="drop002-save-state"></span>
+      </div>
+    </div>
+    <h3>Next actions</h3>
+    <div id="drop002-tasks" class="task-list"></div>
+    <div class="plan-footer">
+      <p class="note">Saved in this browser until Supabase is connected. No public-site copy or product listing is changed by this plan.</p>
+      <button class="ghost" id="export-snapshot" type="button">Export admin snapshot</button>
+    </div>
   </section>
 
   <section class="tab" id="tab-orders">
