@@ -98,7 +98,16 @@ button.ghost.danger { color: var(--red); border-color: var(--red); }
 .candidate-list, .task-list { display: grid; gap: 8px; }
 .candidate, .task { display: flex; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 11px; color: var(--ink); cursor: pointer; }
 .candidate:hover, .candidate.selected { border-color: var(--tan); }
-.candidate input, .task input { accent-color: var(--tan); }
+.candidate, .task { justify-content: flex-start; text-align: left; }
+.candidate input, .task input {
+  accent-color: var(--tan); width: auto; display: inline-block;
+  margin: 0; padding: 0; flex: 0 0 auto;
+}
+.candidate span, .task span { flex: 1 1 auto; text-align: left; }
+.card .big.stage-text { font-size: 19px; line-height: 1.25; padding-top: 5px; }
+form.grid label.wide { grid-column: span 2; }
+label select { text-overflow: ellipsis; }
+@media (max-width: 520px) { form.grid label.wide { grid-column: span 1; } }
 .candidate span { display: grid; gap: 2px; }
 .candidate small { color: var(--muted); font-size: 12px; }
 .task { background: transparent; }

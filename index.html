@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLUTCH Admin — Owner Only</title>
-<link rel="stylesheet" href="styles.css?v=2026-12-14-drop002">
+<link rel="stylesheet" href="styles.css?v=2026-12-17-fixes">
 </head>
 <body>
 <header class="top">
@@ -37,7 +37,7 @@
       <div class="card"><div class="big" id="stat-spent">$0.00</div><div class="label">Money spent</div></div>
       <div class="card"><div class="big" id="stat-shorts">30</div><div class="label">Drop 001 shorts in stock</div></div>
       <div class="card"><div class="big" id="stat-customers">3</div><div class="label">Customers</div></div>
-      <div class="card alert"><div class="big" id="stat-drop-stage">Plan</div><div class="label">Drop 002 stage</div></div>
+      <div class="card alert"><div class="big stage-text" id="stat-drop-stage">Concept selection</div><div class="label">Drop 002 stage</div></div>
     </div>
     <div class="dashboard-actions">
       <button class="primary" data-go-tab="drop002">Open Drop 002 plan</button>
@@ -99,7 +99,7 @@
         <select id="order-customer" required></select>
         <input id="order-customer-other" placeholder="Customer name" style="display:none; margin-top:6px;">
       </label>
-      <label>Product <select id="order-product" required></select></label>
+      <label class="wide">Product <select id="order-product" required></select></label>
       <label>Size <select id="order-size" required></select></label>
       <label>Qty <input id="order-qty" type="number" min="1" value="1" required></label>
       <label>Price each ($) <input id="order-price" type="number" min="0" step="0.01" required></label>
@@ -136,7 +136,7 @@
       <label>Kind
         <select id="money-kind"><option value="income">Income</option><option value="spent">Spent</option></select>
       </label>
-      <label>Label <input id="money-label" placeholder="e.g. Shorts sale / Supplier cost" required></label>
+      <label class="wide">Label / description <input id="money-label" placeholder="e.g. Shorts sale" required></label>
       <label>Amount ($) <input id="money-amount" type="number" min="0" step="0.01" required></label>
       <label>Method <input id="money-method" placeholder="e.g. Greenlight"></label>
       <span><button class="primary" type="submit">Add entry</button></span>
@@ -206,6 +206,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=2026-12-14-drop002"></script>
+<script src="mockups-embedded.js?v=2026-12-17-fixes"></script>
+<script src="app.js?v=2026-12-17-fixes"></script>
 </body>
 </html>

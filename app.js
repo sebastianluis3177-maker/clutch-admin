@@ -52,32 +52,35 @@ const CLUTCH_EXPORT = {
   }
 };
 
-/* Mockups gallery — all 23 files in mockups/. ut0371-listing.jpg is
- * internal-only (it shows supplier pricing) and stays out of the public site. */
+/* Mockups gallery — 23 items. 21 load from the public site's product
+ * photos (same images); ut0371-white.jpg and the internal-only
+ * ut0371-listing.jpg (supplier pricing, never public) are embedded as
+ * data URIs in mockups-embedded.js because the mockups/ folder itself
+ * was never deployed to this repo. */
 const MOCKUPS = [
-  { file: "shorts-front.jpg", garment: "Shorts", label: "UES Mesh Shorts — Front", product: "Drop 001 shorts", color: "Cream / Tan" },
-  { file: "shorts-back.jpg", garment: "Shorts", label: "UES Mesh Shorts — Back", product: "Drop 001 shorts", color: "Cream / Tan" },
-  { file: "shorts-pocket.jpg", garment: "Shorts", label: "UES Mesh Shorts — Pocket", product: "Drop 001 shorts", color: "Cream / Tan" },
-  { file: "logo.png", garment: "Logo", label: "CLUTCH logo", product: "Brand", color: "—" },
-  { file: "ut0371-baby-blue.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Baby Blue", product: "Boxy Hoodie", color: "Baby Blue" },
-  { file: "ut0371-pink.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Pink", product: "Boxy Hoodie", color: "Pink" },
-  { file: "ut0371-heather-gray.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Heather Gray", product: "Boxy Hoodie", color: "Heather Gray" },
-  { file: "ut0371-brick-red.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Brick Red", product: "Boxy Hoodie", color: "Brick Red" },
-  { file: "ut0371-black.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Black", product: "Boxy Hoodie", color: "Black" },
+  { file: "shorts-front.jpg", src: "https://clutchbuiltdifferent.com/products/front.jpg", garment: "Shorts", label: "UES Mesh Shorts — Front", product: "Drop 001 shorts", color: "Cream / Tan" },
+  { file: "shorts-back.jpg", src: "https://clutchbuiltdifferent.com/products/back.jpg", garment: "Shorts", label: "UES Mesh Shorts — Back", product: "Drop 001 shorts", color: "Cream / Tan" },
+  { file: "shorts-pocket.jpg", src: "https://clutchbuiltdifferent.com/products/pocket.jpg", garment: "Shorts", label: "UES Mesh Shorts — Pocket", product: "Drop 001 shorts", color: "Cream / Tan" },
+  { file: "logo.png", src: "https://clutchbuiltdifferent.com/logo.png", garment: "Logo", label: "CLUTCH logo", product: "Brand", color: "—" },
+  { file: "ut0371-baby-blue.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-baby-blue.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Baby Blue", product: "Boxy Hoodie", color: "Baby Blue" },
+  { file: "ut0371-pink.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-pink.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Pink", product: "Boxy Hoodie", color: "Pink" },
+  { file: "ut0371-heather-gray.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-heather-gray.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Heather Gray", product: "Boxy Hoodie", color: "Heather Gray" },
+  { file: "ut0371-brick-red.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-brick-red.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Brick Red", product: "Boxy Hoodie", color: "Brick Red" },
+  { file: "ut0371-black.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-black.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Black", product: "Boxy Hoodie", color: "Black" },
   { file: "ut0371-white.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — White", product: "Boxy Hoodie", color: "White" },
   { file: "ut0371-listing.jpg", garment: "Hoodie", label: "Boxy Hoodie — supplier listing sheet", product: "Boxy Hoodie", color: "—", internal: true },
-  { file: "rq0023-flower-gray.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Flower Gray", product: "Zip-Up Hoodie", color: "Flower Gray" },
-  { file: "rq0023-navy-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Navy Blue", product: "Zip-Up Hoodie", color: "Navy Blue" },
-  { file: "rq0023-apricot.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Apricot", product: "Zip-Up Hoodie", color: "Apricot" },
-  { file: "rq0023-light-purple.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Light Purple", product: "Zip-Up Hoodie", color: "Light Purple" },
-  { file: "rq0023-haze-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Haze Blue", product: "Zip-Up Hoodie", color: "Haze Blue" },
-  { file: "rt0063-black.jpg", garment: "Tee", label: "CLUTCH Tee — Black", product: "Tee", color: "Black" },
-  { file: "rt0063-pink.jpg", garment: "Tee", label: "CLUTCH Tee — Pink", product: "Tee", color: "Pink" },
-  { file: "rt0063-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Blue", product: "Tee", color: "Blue" },
-  { file: "rt0063-dark-gray.jpg", garment: "Tee", label: "CLUTCH Tee — Dark Gray", product: "Tee", color: "Dark Gray" },
-  { file: "rt0063-wine-red.jpg", garment: "Tee", label: "CLUTCH Tee — Wine Red", product: "Tee", color: "Wine Red" },
-  { file: "rt0063-coffee.jpg", garment: "Tee", label: "CLUTCH Tee — Coffee", product: "Tee", color: "Coffee" },
-  { file: "rt0063-navy-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Navy Blue", product: "Tee", color: "Navy Blue" }
+  { file: "rq0023-flower-gray.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-flower-gray.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Flower Gray", product: "Zip-Up Hoodie", color: "Flower Gray" },
+  { file: "rq0023-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-navy-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Navy Blue", product: "Zip-Up Hoodie", color: "Navy Blue" },
+  { file: "rq0023-apricot.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-apricot.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Apricot", product: "Zip-Up Hoodie", color: "Apricot" },
+  { file: "rq0023-light-purple.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-light-purple.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Light Purple", product: "Zip-Up Hoodie", color: "Light Purple" },
+  { file: "rq0023-haze-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-haze-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Haze Blue", product: "Zip-Up Hoodie", color: "Haze Blue" },
+  { file: "rt0063-black.jpg", src: "https://clutchbuiltdifferent.com/products/tee-black.jpg", garment: "Tee", label: "CLUTCH Tee — Black", product: "Tee", color: "Black" },
+  { file: "rt0063-pink.jpg", src: "https://clutchbuiltdifferent.com/products/tee-pink.jpg", garment: "Tee", label: "CLUTCH Tee — Pink", product: "Tee", color: "Pink" },
+  { file: "rt0063-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Blue", product: "Tee", color: "Blue" },
+  { file: "rt0063-dark-gray.jpg", src: "https://clutchbuiltdifferent.com/products/tee-dark-gray.jpg", garment: "Tee", label: "CLUTCH Tee — Dark Gray", product: "Tee", color: "Dark Gray" },
+  { file: "rt0063-wine-red.jpg", src: "https://clutchbuiltdifferent.com/products/tee-wine-red.jpg", garment: "Tee", label: "CLUTCH Tee — Wine Red", product: "Tee", color: "Wine Red" },
+  { file: "rt0063-coffee.jpg", src: "https://clutchbuiltdifferent.com/products/tee-coffee.jpg", garment: "Tee", label: "CLUTCH Tee — Coffee", product: "Tee", color: "Coffee" },
+  { file: "rt0063-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-navy-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Navy Blue", product: "Tee", color: "Navy Blue" }
 ];
 
 /* ---- Local state (until Supabase is connected) ---- */
@@ -166,7 +169,7 @@ function lowStock() {
 
 function renderDropPlan() {
   const status = drop002.status || "Concept selection";
-  $("#stat-drop-stage").textContent = status === "Concept selection" ? "Plan" : status;
+  $("#stat-drop-stage").textContent = status;
   $("#drop002-status-badge").textContent = status;
   $("#drop002-status").value = status;
   $("#drop002-notes").value = drop002.notes || "";
@@ -203,7 +206,7 @@ function renderDashboard() {
     : `<div class="empty">No low-stock alerts. Stock alert fires at 2 left per size. Shorts are at S 10 / M 10 / L 5 / XL 5.</div>`;
   $("#dash-orders").innerHTML = localOrders.length
     ? localOrders.map(orderRow).join("")
-    : `<div class="empty">No orders yet — 0 orders in the export. Add the first order below (Orders tab) or wait for a real order to come in via DM.</div>`;
+    : `<div class="empty">No orders yet — 0 orders in the export. Use the Add an order button above (or the Orders tab) when a real order comes in via DM.</div>`;
 }
 
 function orderRow(o) {
@@ -299,7 +302,7 @@ function renderMockups() {
   const items = MOCKUPS.filter(m => mockupFilter === "All" || m.garment === mockupFilter);
   $("#mockup-count").textContent = `${items.length} of ${MOCKUPS.length} mockups shown`;
   $("#mockup-gallery").innerHTML = items.map(m =>
-    `<figure><img src="mockups/${esc(m.file)}" alt="${esc(m.label)}" loading="lazy">` +
+    `<figure><img src="${esc(m.src || (window.CLUTCH_MOCKUP_EMBEDDED || {})[m.file] || ("mockups/" + m.file))}" alt="${esc(m.label)}" loading="lazy">` +
     `<figcaption>${esc(m.label)}${m.internal ? ` <span class="internal">· Internal only — do not publish</span>` : ""}</figcaption></figure>`).join("");
 }
 
@@ -471,7 +474,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const live = await tryLiveRead();
   modeEl.textContent = live ? "Live — Supabase connected" : (sbConfigured ? "Supabase set — live read failed, showing export" : "Local mode — Supabase not connected yet");
   modeEl.classList.toggle("live", live);
-  $("#export-date").textContent = CLUTCH_EXPORT.exported_at;
+  $("#export-date").textContent = new Date(CLUTCH_EXPORT.exported_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   initTabs();
   fillOrderForm();
   $("#order-product").addEventListener("change", syncOrderSizePrice);
