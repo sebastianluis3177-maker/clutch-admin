@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLUTCH Admin — Owner Only</title>
-<link rel="stylesheet" href="styles.css?v=2026-12-17-fixes">
+<link rel="stylesheet" href="styles.css?v=2026-12-20-fixes">
 </head>
 <body>
+<div class="chrome">
 <header class="top">
   <h1>CLUTCH <span>— Built Different</span> · Admin</h1>
-  <span class="sub">Owner-only dashboard · data export <span id="export-date">2026-12-06</span></span>
+  <span class="sub">Owner-only dashboard · updated <span id="export-date">Dec 20, 2026</span></span>
   <span class="mode" id="mode-badge">Local mode — Supabase not connected yet</span>
 </header>
-<p class="gate"><b>Owner only — Sebastian.</b> This admin is for the owner of CLUTCH. It is not linked from the public site. This static version has no sign-in — real owner-only sign-in comes with the Supabase backend (see footer). Do not share this URL.</p>
+<p class="gate"><b>Owner only — Sebastian.</b> No sign-in yet (real sign-in comes with the Supabase backend) — do not share this URL.</p>
 
 <nav class="tabs">
   <button class="active" data-tab="dashboard">Dashboard</button>
@@ -26,25 +27,27 @@
   <button data-tab="mockups">Mockups</button>
   <button data-tab="links">Quick Links</button>
 </nav>
+</div>
 
 <main>
   <section class="tab active" id="tab-dashboard">
     <h2>Dashboard</h2>
     <div class="cards">
-      <div class="card"><div class="big" id="stat-products">18</div><div class="label">Products</div></div>
+      <div class="card"><div class="big" id="stat-products">18</div><div class="label">Products (17 made to order + Drop 001)</div></div>
       <div class="card"><div class="big" id="stat-orders">0</div><div class="label">Orders (local)</div></div>
       <div class="card"><div class="big" id="stat-income">$0.00</div><div class="label">Money in</div></div>
       <div class="card"><div class="big" id="stat-spent">$0.00</div><div class="label">Money spent</div></div>
-      <div class="card"><div class="big" id="stat-shorts">30</div><div class="label">Drop 001 shorts in stock</div></div>
+      <div class="card"><div class="big" id="stat-shorts">30</div><div class="label">Drop 001 shorts incoming — in production, not in hand</div></div>
       <div class="card"><div class="big" id="stat-customers">3</div><div class="label">Customers</div></div>
       <div class="card alert"><div class="big stage-text" id="stat-drop-stage">Concept selection</div><div class="label">Drop 002 stage</div></div>
     </div>
+    <div class="status-banner"><b>Drop 001 — PAID Dec 20, 2026 · $340.40.</b> 30 shorts in production (10 S / 10 M / 5 L / 5 XL), dispatch by Jan 19, 2027. DAP — duties/taxes extra on delivery. Not in hand yet.</div>
     <div class="dashboard-actions">
       <button class="primary" data-go-tab="drop002">Open Drop 002 plan</button>
       <button class="ghost" data-go-tab="orders">Add an order</button>
       <button class="ghost" data-go-tab="stock">Review stock</button>
     </div>
-    <h3>Stock alerts (fires at 2 left per size)</h3>
+    <h3>Stock alerts (fires at 2 left per size, once shorts are in hand)</h3>
     <div id="low-stock"></div>
     <h3>Orders queue — latest</h3>
     <div id="dash-orders"></div>
@@ -55,10 +58,9 @@
     <div class="section-heading">
       <div>
         <p class="eyebrow">NEXT RELEASE · PLANNING ONLY</p>
-        <h2>Drop 002 plan</h2>
-        <p class="note">This workspace records the three concepts already saved in the store export. Product, price, quantity, supplier, and launch date stay TBD until they are confirmed.</p>
+        <h2>Drop 002 plan <span class="badge" id="drop002-status-badge">Concept selection</span></h2>
+        <p class="note">This workspace records the three concepts already saved in the store export. Product, price, quantity, production, and launch date stay TBD until they are confirmed.</p>
       </div>
-      <span class="badge" id="drop002-status-badge">Concept selection</span>
     </div>
     <div class="drop-plan-grid">
       <div class="plan-panel">
@@ -95,24 +97,23 @@
     <div class="queue" id="order-queue"></div>
     <h3>Add order</h3>
     <form class="grid" id="order-form">
-      <label>Customer
+      <label>Customer <span class="req" aria-hidden="true">*</span>
         <select id="order-customer" required></select>
         <input id="order-customer-other" placeholder="Customer name" style="display:none; margin-top:6px;">
       </label>
-      <label class="wide">Product <select id="order-product" required></select></label>
-      <label>Size <select id="order-size" required></select></label>
-      <label>Qty <input id="order-qty" type="number" min="1" value="1" required></label>
-      <label>Price each ($) <input id="order-price" type="number" min="0" step="0.01" required></label>
-      <label>Payment
-        <select id="order-payment" disabled><option>Greenlight</option></select>
+      <label class="wide">Product <span class="req" aria-hidden="true">*</span> <select id="order-product" required></select></label>
+      <label>Size <span class="req" aria-hidden="true">*</span> <select id="order-size" required></select></label>
+      <label>Qty <span class="req" aria-hidden="true">*</span> <input id="order-qty" type="number" min="1" value="1" required></label>
+      <label>Price each ($) <span class="req" aria-hidden="true">*</span> <input id="order-price" type="number" min="0" step="0.01" required></label>
+      <label>Payment <span class="locked-note">(Greenlight only — locked)</span>
+        <select id="order-payment" disabled aria-disabled="true" title="Checkout is Greenlight only"><option>Greenlight</option></select>
       </label>
       <label>Delivery
         <select id="order-delivery"><option>Pickup (free NYC)</option><option>Ship</option></select>
       </label>
       <label>Instagram / email <input id="order-instagram" placeholder="@clutchny1 DM or email"></label>
       <label>Note <input id="order-note" placeholder="e.g. paid, meetup spot"></label>
-      <span></span>
-      <span><button class="primary" type="submit">Save order</button></span>
+      <span class="form-action"><button class="primary" type="submit">Save order</button></span>
     </form>
     <p class="note" id="order-shipping-note"></p>
     <div id="order-result"></div>
@@ -136,37 +137,39 @@
       <label>Kind
         <select id="money-kind"><option value="income">Income</option><option value="spent">Spent</option></select>
       </label>
-      <label class="wide">Label / description <input id="money-label" placeholder="e.g. Shorts sale" required></label>
-      <label>Amount ($) <input id="money-amount" type="number" min="0" step="0.01" required></label>
+      <label class="wide">Label / description <span class="req" aria-hidden="true">*</span> <input id="money-label" placeholder="e.g. Shorts sale" required></label>
+      <label>Amount ($) <span class="req" aria-hidden="true">*</span> <input id="money-amount" type="number" min="0" step="0.01" required></label>
       <label>Method <input id="money-method" placeholder="e.g. Greenlight"></label>
-      <span><button class="primary" type="submit">Add entry</button></span>
+      <span class="form-action"><button class="primary" type="submit">Add entry</button></span>
     </form>
-    <p><button class="ghost" id="export-csv" type="button">Export money as CSV</button></p>
-    <div id="money-rows"></div>
+    <div class="panel-card">
+      <div class="panel-head"><h3>Entries</h3><button class="ghost" id="export-csv" type="button">Export money as CSV</button></div>
+      <div id="money-rows"></div>
+    </div>
   </section>
 
   <section class="tab" id="tab-customers">
     <h2>Customers</h2>
-    <div class="cards" id="customer-list"></div>
+    <div class="cards customer-cards" id="customer-list"></div>
     <h3>Add customer</h3>
     <form class="grid" id="customer-form">
-      <label>Name <input id="cust-name" required></label>
+      <label>Name <span class="req" aria-hidden="true">*</span> <input id="cust-name" required></label>
       <label>Relation <input id="cust-relation" placeholder="e.g. Uncle, Cousin"></label>
       <label>Size <input id="cust-size" placeholder="e.g. M"></label>
       <label>Note <input id="cust-note" placeholder="e.g. Pink + Baby Blue hoodies"></label>
-      <span><button class="primary" type="submit">Add customer</button></span>
+      <span class="form-action"><button class="primary" type="submit">Add customer</button></span>
     </form>
     <p class="note">No emails or order totals are shown for Ben, Charlie Warr, or Sebastian because none were recorded — nothing is invented here.</p>
   </section>
 
   <section class="tab" id="tab-codes">
     <h2>Discount codes</h2>
-    <div class="cards" id="code-list"></div>
+    <div class="code-list" id="code-list"></div>
     <h3>Add code</h3>
     <form class="grid" id="code-form">
-      <label>Code <input id="code-value" placeholder="e.g. CLUTCH10" required></label>
-      <label>% off <input id="code-percent" type="number" min="0" max="100" value="10" required></label>
-      <span><button class="primary" type="submit">Add code</button></span>
+      <label>Code <span class="req" aria-hidden="true">*</span> <input id="code-value" placeholder="e.g. CLUTCH10" required></label>
+      <label>% off <span class="req" aria-hidden="true">*</span> <input id="code-percent" type="number" min="0" max="100" value="10" required></label>
+      <span class="form-action"><button class="primary" type="submit">Add code</button></span>
     </form>
   </section>
 
@@ -176,11 +179,10 @@
   </section>
 
   <section class="tab" id="tab-mockups">
-    <h2>Mockups gallery — 23 items</h2>
+    <h2>Mockups gallery</h2>
     <p class="note" id="mockup-count"></p>
     <div class="filters" id="mockup-filters"></div>
     <div class="gallery" id="mockup-gallery"></div>
-    <p class="note">The supplier listing sheet (ut0371-listing.jpg) is internal-only — it shows supplier pricing and must never go on the public site.</p>
   </section>
 
   <section class="tab" id="tab-links">
@@ -195,18 +197,17 @@
       <a class="tile" href="https://github.com/sebastianluis3177-maker/clutch-admin" target="_blank" rel="noopener"><b>GitHub — admin repo</b><span>sebastianluis3177-maker/clutch-admin (this site)</span></a>
       <a class="tile" href="mailto:clutchbuiltdifferent@gmail.com"><b>Email</b><span>clutchbuiltdifferent@gmail.com</span></a>
     </div>
-    <p class="note">No Lovable links here — CLUTCH no longer uses Lovable. The old Lovable Cloud project is not used by this admin.</p>
   </section>
 </main>
 
 <footer>
-  <p><b>About this admin (read this):</b> static cutover build, 2026-12-06. Data shown is the real export from the own-build store: 18 products, 0 orders, $0 income / $0 spent, 3 customers, CLUTCH10 active 10%. New orders and money entries added here are stored in this browser only until the Supabase backend is connected.</p>
-  <p><b>No real sign-in yet.</b> This static version has no authentication — anyone with the URL could open it. Real owner-only auth comes with the new standalone Supabase project (see <code>../supabase/PARENT-STEPS.md</code>). Until then, keep this URL private and do not link it from the public site.</p>
-  <p>CLUTCH — Built Different · Owner: Sebastian Gallegos · Greenlight-only checkout · No Tapstitch wording on the public site.</p>
+  <p><b>About this admin:</b> updated Dec 20, 2026. 18 products (17 made to order + Drop 001 shorts), 0 orders, $0 income, $340.40 spent (Drop 001, paid Dec 20, 2026), 3 customers, CLUTCH10 active 10%. Drop 001: 30 shorts in production, dispatch by Jan 19, 2027, DAP — duties/taxes extra on delivery. New orders and money entries added here are stored in this browser only until the Supabase backend is connected.</p>
+  <p><b>No real sign-in yet.</b> Anyone with this URL could open it — keep it private and do not link it from the public site. Real owner-only sign-in comes with the Supabase backend.</p>
+  <p>CLUTCH — Built Different · Owner: Sebastian Gallegos · Greenlight-only checkout, via DM @clutchny1.</p>
 </footer>
 
 <script src="config.js"></script>
-<script src="mockups-embedded.js?v=2026-12-17-fixes"></script>
-<script src="app.js?v=2026-12-17-fixes"></script>
+<script src="mockups-embedded.js?v=2026-12-20-fixes"></script>
+<script src="app.js?v=2026-12-20-fixes"></script>
 </body>
 </html>

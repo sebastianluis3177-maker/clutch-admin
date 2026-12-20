@@ -1,7 +1,8 @@
-/* CLUTCH admin — static cutover build.
- * Data source: embedded export of the own-build store (2026-12-06).
+/* CLUTCH admin — static build, updated 2026-12-20.
+ * Catalog source: embedded export of the own-build store (2026-12-06).
  * Nothing here is invented: 18 products, 0 orders, 3 customers,
- * CLUTCH10 active 10%, money $0 / $0, 0 gift cards, 0 waitlist.
+ * CLUTCH10 active 10%, income $0, spent $340.40 (Drop 001 paid
+ * 2026-12-20; see SEEDED_MONEY), 0 gift cards, 0 waitlist.
  * New orders / money entries / customers / codes added here are saved
  * in this browser's localStorage until the Supabase backend is connected
  * (see config.js). Add Order also emails a copy via FormSubmit to
@@ -52,35 +53,32 @@ const CLUTCH_EXPORT = {
   }
 };
 
-/* Mockups gallery — 23 items. 21 load from the public site's product
- * photos (same images); ut0371-white.jpg and the internal-only
- * ut0371-listing.jpg (supplier pricing, never public) are embedded as
- * data URIs in mockups-embedded.js because the mockups/ folder itself
- * was never deployed to this repo. */
+/* Mockups gallery — 22 items. 21 load from the public site's product
+ * photos (same images); hoodie-white.jpg is embedded as a data URI in
+ * mockups-embedded.js because it is not on the public site. */
 const MOCKUPS = [
   { file: "shorts-front.jpg", src: "https://clutchbuiltdifferent.com/products/front.jpg", garment: "Shorts", label: "UES Mesh Shorts — Front", product: "Drop 001 shorts", color: "Cream / Tan" },
   { file: "shorts-back.jpg", src: "https://clutchbuiltdifferent.com/products/back.jpg", garment: "Shorts", label: "UES Mesh Shorts — Back", product: "Drop 001 shorts", color: "Cream / Tan" },
   { file: "shorts-pocket.jpg", src: "https://clutchbuiltdifferent.com/products/pocket.jpg", garment: "Shorts", label: "UES Mesh Shorts — Pocket", product: "Drop 001 shorts", color: "Cream / Tan" },
   { file: "logo.png", src: "https://clutchbuiltdifferent.com/logo.png", garment: "Logo", label: "CLUTCH logo", product: "Brand", color: "—" },
-  { file: "ut0371-baby-blue.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-baby-blue.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Baby Blue", product: "Boxy Hoodie", color: "Baby Blue" },
-  { file: "ut0371-pink.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-pink.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Pink", product: "Boxy Hoodie", color: "Pink" },
-  { file: "ut0371-heather-gray.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-heather-gray.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Heather Gray", product: "Boxy Hoodie", color: "Heather Gray" },
-  { file: "ut0371-brick-red.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-brick-red.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Brick Red", product: "Boxy Hoodie", color: "Brick Red" },
-  { file: "ut0371-black.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-black.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Black", product: "Boxy Hoodie", color: "Black" },
-  { file: "ut0371-white.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — White", product: "Boxy Hoodie", color: "White" },
-  { file: "ut0371-listing.jpg", garment: "Hoodie", label: "Boxy Hoodie — supplier listing sheet", product: "Boxy Hoodie", color: "—", internal: true },
-  { file: "rq0023-flower-gray.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-flower-gray.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Flower Gray", product: "Zip-Up Hoodie", color: "Flower Gray" },
-  { file: "rq0023-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-navy-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Navy Blue", product: "Zip-Up Hoodie", color: "Navy Blue" },
-  { file: "rq0023-apricot.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-apricot.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Apricot", product: "Zip-Up Hoodie", color: "Apricot" },
-  { file: "rq0023-light-purple.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-light-purple.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Light Purple", product: "Zip-Up Hoodie", color: "Light Purple" },
-  { file: "rq0023-haze-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-haze-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Haze Blue", product: "Zip-Up Hoodie", color: "Haze Blue" },
-  { file: "rt0063-black.jpg", src: "https://clutchbuiltdifferent.com/products/tee-black.jpg", garment: "Tee", label: "CLUTCH Tee — Black", product: "Tee", color: "Black" },
-  { file: "rt0063-pink.jpg", src: "https://clutchbuiltdifferent.com/products/tee-pink.jpg", garment: "Tee", label: "CLUTCH Tee — Pink", product: "Tee", color: "Pink" },
-  { file: "rt0063-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Blue", product: "Tee", color: "Blue" },
-  { file: "rt0063-dark-gray.jpg", src: "https://clutchbuiltdifferent.com/products/tee-dark-gray.jpg", garment: "Tee", label: "CLUTCH Tee — Dark Gray", product: "Tee", color: "Dark Gray" },
-  { file: "rt0063-wine-red.jpg", src: "https://clutchbuiltdifferent.com/products/tee-wine-red.jpg", garment: "Tee", label: "CLUTCH Tee — Wine Red", product: "Tee", color: "Wine Red" },
-  { file: "rt0063-coffee.jpg", src: "https://clutchbuiltdifferent.com/products/tee-coffee.jpg", garment: "Tee", label: "CLUTCH Tee — Coffee", product: "Tee", color: "Coffee" },
-  { file: "rt0063-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-navy-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Navy Blue", product: "Tee", color: "Navy Blue" }
+  { file: "hoodie-baby-blue.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-baby-blue.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Baby Blue", product: "Boxy Hoodie", color: "Baby Blue" },
+  { file: "hoodie-pink.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-pink.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Pink", product: "Boxy Hoodie", color: "Pink" },
+  { file: "hoodie-heather-gray.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-heather-gray.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Heather Gray", product: "Boxy Hoodie", color: "Heather Gray" },
+  { file: "hoodie-brick-red.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-brick-red.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Brick Red", product: "Boxy Hoodie", color: "Brick Red" },
+  { file: "hoodie-black.jpg", src: "https://clutchbuiltdifferent.com/products/hoodie-black.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — Black", product: "Boxy Hoodie", color: "Black" },
+  { file: "hoodie-white.jpg", garment: "Hoodie", label: "CLUTCH Boxy Hoodie — White", product: "Boxy Hoodie", color: "White" },
+  { file: "zipup-flower-gray.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-flower-gray.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Flower Gray", product: "Zip-Up Hoodie", color: "Flower Gray" },
+  { file: "zipup-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-navy-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Navy Blue", product: "Zip-Up Hoodie", color: "Navy Blue" },
+  { file: "zipup-apricot.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-apricot.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Apricot", product: "Zip-Up Hoodie", color: "Apricot" },
+  { file: "zipup-light-purple.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-light-purple.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Light Purple", product: "Zip-Up Hoodie", color: "Light Purple" },
+  { file: "zipup-haze-blue.jpg", src: "https://clutchbuiltdifferent.com/products/zipup-haze-blue.jpg", garment: "Zip-up", label: "CLUTCH Zip-Up Hoodie — Haze Blue", product: "Zip-Up Hoodie", color: "Haze Blue" },
+  { file: "tee-black.jpg", src: "https://clutchbuiltdifferent.com/products/tee-black.jpg", garment: "Tee", label: "CLUTCH Tee — Black", product: "Tee", color: "Black" },
+  { file: "tee-pink.jpg", src: "https://clutchbuiltdifferent.com/products/tee-pink.jpg", garment: "Tee", label: "CLUTCH Tee — Pink", product: "Tee", color: "Pink" },
+  { file: "tee-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Blue", product: "Tee", color: "Blue" },
+  { file: "tee-dark-gray.jpg", src: "https://clutchbuiltdifferent.com/products/tee-dark-gray.jpg", garment: "Tee", label: "CLUTCH Tee — Dark Gray", product: "Tee", color: "Dark Gray" },
+  { file: "tee-wine-red.jpg", src: "https://clutchbuiltdifferent.com/products/tee-wine-red.jpg", garment: "Tee", label: "CLUTCH Tee — Wine Red", product: "Tee", color: "Wine Red" },
+  { file: "tee-coffee.jpg", src: "https://clutchbuiltdifferent.com/products/tee-coffee.jpg", garment: "Tee", label: "CLUTCH Tee — Coffee", product: "Tee", color: "Coffee" },
+  { file: "tee-navy-blue.jpg", src: "https://clutchbuiltdifferent.com/products/tee-navy-blue.jpg", garment: "Tee", label: "CLUTCH Tee — Navy Blue", product: "Tee", color: "Navy Blue" }
 ];
 
 /* ---- Local state (until Supabase is connected) ---- */
@@ -95,6 +93,10 @@ const LS = {
 let products = CLUTCH_EXPORT.products.map(p => ({ ...p, stock: p.stock ? { ...p.stock } : null }));
 let localOrders = LS.get("orders", []);
 let localMoney = LS.get("money", []);
+/* Real, confirmed spend (not localStorage): Drop 001 paid Dec 20, 2026. */
+const SEEDED_MONEY = [
+  { date: "2026-12-20", kind: "spent", label: "Drop 001 shorts — order paid (30 shorts, dispatch by Jan 19, 2027; DAP duties extra)", method: "Alibaba Trade Assurance", amount_cents: 34040, seeded: true }
+];
 let localCustomers = LS.get("customers", null) || CLUTCH_EXPORT.customers.map(c => ({ ...c }));
 let localCodes = LS.get("codes", null) || CLUTCH_EXPORT.discount_codes.map(c => ({ ...c }));
 let stockOverrides = LS.get("stock", {}); // { productId: { size: qty } } — shorts tick down locally
@@ -103,7 +105,7 @@ const DROP002_DEFAULT_TASKS = [
   "Pick the winning concept",
   "Lock product, colorway, and size range",
   "Source or create a mockup",
-  "Confirm price, quantity, and supplier",
+  "Confirm price, quantity, and production",
   "Set an announcement date"
 ];
 let drop002 = LS.get("drop002", { status: "Concept selection", selectedConcept: "", notes: "", tasks: {} });
@@ -151,7 +153,7 @@ function shortsTotal() {
 function moneyTotals() {
   let income = CLUTCH_EXPORT.money_totals_cents.income;
   let spent = CLUTCH_EXPORT.money_totals_cents.spent;
-  for (const m of localMoney) {
+  for (const m of SEEDED_MONEY.concat(localMoney)) {
     if (m.kind === "income") income += m.amount_cents; else spent += m.amount_cents;
   }
   return { income, spent };
@@ -203,10 +205,10 @@ function renderDashboard() {
   const lowEl = $("#low-stock");
   lowEl.innerHTML = low.length
     ? low.map(l => `<div class="order"><span class="badge low">LOW — ${l.qty} left</span><br>${esc(l.product)} — size ${esc(l.size)}</div>`).join("")
-    : `<div class="empty">No low-stock alerts. Stock alert fires at 2 left per size. Shorts are at S 10 / M 10 / L 5 / XL 5.</div>`;
+    : `<div class="empty">No low-stock alerts. Drop 001 is in production — 30 incoming (S 10 / M 10 / L 5 / XL 5), not in hand yet. Alerts fire at 2 left per size once they arrive.</div>`;
   $("#dash-orders").innerHTML = localOrders.length
     ? localOrders.map(orderRow).join("")
-    : `<div class="empty">No orders yet — 0 orders in the export. Use the Add an order button above (or the Orders tab) when a real order comes in via DM.</div>`;
+    : `<div class="empty">No orders yet — 0 orders recorded. Use the Add an order button above (or the Orders tab) when a real order comes in via DM.</div>`;
 }
 
 function orderRow(o) {
@@ -237,16 +239,35 @@ function renderQueue() {
 
 function renderStock() {
   const shorts = products.find(p => p.slug === "ues-mesh-shorts");
+  const madeToOrder = products.filter(p => p.made_to_order).length;
   let html = "";
   if (shorts && shorts.stock) {
-    html += `<h3>Drop 001 — UES Mesh Shorts ($25 + $10 ship / free NYC pickup)</h3><table><tr><th>Size</th><th>In stock</th><th>Status</th></tr>` +
+    html += `<h3>Drop 001 — UES Mesh Shorts ($25 + $10 ship / free NYC pickup) — INCOMING, in production</h3>` +
+      `<p class="note">Paid Dec 20, 2026 ($340.40). Dispatch by Jan 19, 2027; DAP — duties/taxes extra on delivery. These ${shortsTotal()} shorts are not in hand yet.</p>` +
+      `<div class="table-wrap"><table><tr><th>Size</th><th>Incoming qty</th><th>Adjust</th><th>Status</th></tr>` +
       Object.entries(shorts.stock).map(([size, qty]) =>
-        `<tr><td>${esc(size)}</td><td>${qty}</td><td>${qty <= 2 ? `<span class="badge low">LOW — ${qty} left</span>` : `<span class="badge good">OK</span>`}</td></tr>`).join("") +
-      `</table><p class="note">Total shorts in stock: ${shortsTotal()} of 30. Stock ticks down here when an order is added; made-to-order hoodies / zip-ups / tees have no stock count.</p>`;
+        `<tr><td>${esc(size)}</td><td class="qty-cell">${qty}</td>` +
+        `<td><span class="stepper"><button type="button" data-stock-step="-1" data-stock-size="${esc(size)}" aria-label="Decrease incoming ${esc(size)}">−</button>` +
+        `<button type="button" data-stock-step="1" data-stock-size="${esc(size)}" aria-label="Increase incoming ${esc(size)}">+</button></span></td>` +
+        `<td><span class="badge">In production</span></td></tr>`).join("") +
+      `<tr class="totals-row"><td>Total</td><td class="qty-cell">${shortsTotal()}</td><td></td><td><span class="badge">Incoming</span></td></tr>` +
+      `</table></div><p class="note">Made-to-order hoodies / zip-ups / tees (${madeToOrder} listings) have no stock count. Incoming qty ticks down here when an order is added.</p>`;
   }
-  html += `<h3>All products (${products.length})</h3><table><tr><th>Product</th><th>Color</th><th>Price</th><th>Sizes</th><th>Type</th></tr>` +
-    products.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.color)}</td><td>${money(p.price_cents)}</td><td>${esc(p.sizes.join(", "))}</td><td>${p.made_to_order ? "Made to order" : "Drop 001 — stocked"}</td></tr>`).join("") + `</table>`;
+  html += `<h3>All products (${products.length} = ${madeToOrder} made to order + Drop 001)</h3><div class="table-wrap"><table><tr><th>Product</th><th>Color</th><th>Price</th><th>Sizes</th><th>Type</th></tr>` +
+    products.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.color)}</td><td>${money(p.price_cents)}</td><td>${esc(p.sizes.join(", "))}</td><td>${p.made_to_order ? "Made to order" : "Drop 001 — incoming"}</td></tr>`).join("") + `</table></div>`;
   $("#stock-table").innerHTML = html;
+  document.querySelectorAll("[data-stock-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const size = btn.getAttribute("data-stock-size");
+      const delta = parseInt(btn.getAttribute("data-stock-step"), 10) || 0;
+      if (shorts && shorts.stock && shorts.stock[size] != null) {
+        shorts.stock[size] = Math.max(0, shorts.stock[size] + delta);
+        stockOverrides[shorts.id] = { ...(stockOverrides[shorts.id] || {}), [size]: shorts.stock[size] };
+        LS.set("stock", stockOverrides);
+        renderAll();
+      }
+    });
+  });
 }
 
 function renderMoney() {
@@ -254,10 +275,12 @@ function renderMoney() {
   $("#money-income").textContent = money(t.income);
   $("#money-spent").textContent = money(t.spent);
   $("#money-net").textContent = money(t.income - t.spent);
-  $("#money-rows").innerHTML = localMoney.length
-    ? `<table><tr><th>Date</th><th>Kind</th><th>Label</th><th>Method</th><th>Amount</th></tr>` +
-      localMoney.map(m => `<tr><td>${esc(m.date)}</td><td>${esc(m.kind)}</td><td>${esc(m.label)}</td><td>${esc(m.method || "")}</td><td>${money(m.amount_cents)}</td></tr>`).join("") + `</table>`
-    : `<div class="empty">No money entries yet — income $0, spent $0 in the export. Add income (a sale) or spending (e.g. supplier cost) below. Money is tracked as income vs spent, not just what CLUTCH made.</div>`;
+  const rows = SEEDED_MONEY.concat(localMoney);
+  $("#money-rows").innerHTML = rows.length
+    ? `<div class="table-wrap"><table><tr><th>Date</th><th>Kind</th><th>Label</th><th>Method</th><th>Amount</th></tr>` +
+      rows.map(m => `<tr><td>${esc(m.date)}</td><td>${esc(m.kind)}</td><td>${esc(m.label)}</td><td>${esc(m.method || "")}</td><td>${money(m.amount_cents)}</td></tr>`).join("") + `</table></div>` +
+      (localMoney.length ? "" : `<p class="note">No entries added in this browser yet — income is still $0. Add income (a sale) or spending with the form above. Money is tracked as income vs spent, not just what CLUTCH made.</p>`)
+    : `<div class="empty">No money entries yet. Add income (a sale) or spending with the form above.</div>`;
 }
 
 function renderCustomers() {
@@ -270,7 +293,7 @@ function renderCodes() {
     `<div class="card"><b>${esc(c.code)}</b> — ${c.percent_off}% off<br>` +
     `<span class="badge ${c.active ? "good" : "off"}">${c.active ? "Active" : "Off"}</span> ` +
     `<button class="ghost" data-toggle-code="${i}">${c.active ? "Turn off" : "Turn on"}</button></div>`).join("") +
-    `<p class="note">Discount codes are taken off by hand in the DM — they do not auto-apply at checkout yet.</p>`;
+    `<p class="note code-note">Discount codes are taken off by hand in the DM — they do not auto-apply at checkout yet.</p>`;
   document.querySelectorAll("[data-toggle-code]").forEach(btn => {
     btn.addEventListener("click", () => {
       const c = localCodes[+btn.getAttribute("data-toggle-code")];
@@ -284,11 +307,11 @@ function renderFullTimeJob() {
   let html = `<p>17 made-to-order listings + Drop 001 shorts. Orders in the queue: ${localOrders.length}.</p>`;
   for (const [cat, title] of groups) {
     const items = products.filter(p => p.category === cat);
-    html += `<h3>${title} (${items.length})</h3><table><tr><th>Product</th><th>Color</th><th>Price</th><th>Sizes</th></tr>` +
-      items.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.color)}</td><td>${money(p.price_cents)}</td><td>${esc(p.sizes.join(", "))}</td></tr>`).join("") + `</table>`;
+    html += `<h3>${title} (${items.length})</h3><div class="table-wrap"><table><tr><th>Product</th><th>Color</th><th>Price</th><th>Sizes</th></tr>` +
+      items.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.color)}</td><td>${money(p.price_cents)}</td><td>${esc(p.sizes.join(", "))}</td></tr>`).join("") + `</table></div>`;
   }
   const shorts = products.find(p => p.slug === "ues-mesh-shorts");
-  if (shorts) html += `<h3>Drop 001 — UES Mesh Shorts ($25)</h3><p>${shortsTotal()} of 30 in stock. Free NYC pickup, $10 shipping.</p>`;
+  if (shorts) html += `<h3>Drop 001 — UES Mesh Shorts ($25)</h3><p>${shortsTotal()} incoming — in production, paid Dec 20, 2026, dispatch by Jan 19, 2027 (DAP, duties extra). Not in hand yet. Free NYC pickup, $10 shipping.</p>`;
   $("#ftj").innerHTML = html;
 }
 
@@ -302,8 +325,8 @@ function renderMockups() {
   const items = MOCKUPS.filter(m => mockupFilter === "All" || m.garment === mockupFilter);
   $("#mockup-count").textContent = `${items.length} of ${MOCKUPS.length} mockups shown`;
   $("#mockup-gallery").innerHTML = items.map(m =>
-    `<figure><img src="${esc(m.src || (window.CLUTCH_MOCKUP_EMBEDDED || {})[m.file] || ("mockups/" + m.file))}" alt="${esc(m.label)}" loading="lazy">` +
-    `<figcaption>${esc(m.label)}${m.internal ? ` <span class="internal">· Internal only — do not publish</span>` : ""}</figcaption></figure>`).join("");
+    `<figure><span class="img-skeleton"><img class="${(m.garment === "Logo" || m.garment === "Shorts") ? "contain" : ""}" src="${esc(m.src || (window.CLUTCH_MOCKUP_EMBEDDED || {})[m.file] || "")}" alt="${esc(m.label)}" loading="lazy" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('loaded','broken')"></span>` +
+    `<figcaption>${esc(m.label)}</figcaption></figure>`).join("");
 }
 
 function renderAll() {
@@ -327,12 +350,12 @@ function syncOrderSizePrice() {
   sizeSel.innerHTML = sizes.map(s => {
     const qty = p.stock ? p.stock[s] : null;
     const out = qty != null && qty <= 0;
-    return `<option value="${esc(s)}" ${out ? "disabled" : ""}>${esc(s)}${qty != null ? ` (${qty} left)` : ""}${out ? " — sold out" : ""}</option>`;
+    return `<option value="${esc(s)}" ${out ? "disabled" : ""}>${esc(s)}${qty != null ? ` (${qty} incoming)` : ""}${out ? " — sold out" : ""}</option>`;
   }).join("");
   $("#order-price").value = (p.price_cents / 100).toFixed(2);
   const ship = p.slug === "ues-mesh-shorts" ? 10 : 0;
   $("#order-shipping-note").textContent = p.slug === "ues-mesh-shorts"
-    ? "Shorts: $10 shipping, or free NYC pickup (pick delivery below)."
+    ? "Shorts: $10 shipping, or free NYC pickup (delivery picked above). Shorts are in production — dispatch by Jan 19, 2027."
     : "Made to order: DM @clutchny1 for the shipping total before paying.";
 }
 
@@ -427,7 +450,7 @@ function submitCode(e) {
 function exportMoneyCSV() {
   const t = moneyTotals();
   const rows = [["date", "kind", "label", "method", "amount_cents", "amount_usd"]];
-  for (const m of localMoney) rows.push([m.date, m.kind, m.label, m.method || "", m.amount_cents, (m.amount_cents / 100).toFixed(2)]);
+  for (const m of SEEDED_MONEY.concat(localMoney)) rows.push([m.date, m.kind, m.label, m.method || "", m.amount_cents, (m.amount_cents / 100).toFixed(2)]);
   rows.push(["", "TOTAL INCOME", "", "", t.income, (t.income / 100).toFixed(2)]);
   rows.push(["", "TOTAL SPENT", "", "", t.spent, (t.spent / 100).toFixed(2)]);
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
@@ -456,17 +479,20 @@ function exportAdminSnapshot() {
 }
 
 /* ---- Tabs + boot ---- */
+const TAB_IDS = ["dashboard", "drop002", "orders", "stock", "money", "customers", "codes", "ftj", "mockups", "links"];
 function initTabs() {
-  const activate = tab => {
+  const activate = (tab, pushHash) => {
+    if (!TAB_IDS.includes(tab)) tab = "dashboard";
     document.querySelectorAll("nav.tabs button").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
     document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + tab));
+    if (pushHash && location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
   };
   document.querySelectorAll("nav.tabs button").forEach(btn => {
-    btn.addEventListener("click", () => {
-      activate(btn.getAttribute("data-tab"));
-    });
+    btn.addEventListener("click", () => activate(btn.getAttribute("data-tab"), true));
   });
-  document.querySelectorAll("[data-go-tab]").forEach(btn => btn.addEventListener("click", () => activate(btn.getAttribute("data-go-tab"))));
+  document.querySelectorAll("[data-go-tab]").forEach(btn => btn.addEventListener("click", () => activate(btn.getAttribute("data-go-tab"), true)));
+  window.addEventListener("hashchange", () => activate(location.hash.replace("#", ""), false));
+  activate(location.hash.replace("#", "") || "dashboard", false);
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -474,7 +500,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const live = await tryLiveRead();
   modeEl.textContent = live ? "Live — Supabase connected" : (sbConfigured ? "Supabase set — live read failed, showing export" : "Local mode — Supabase not connected yet");
   modeEl.classList.toggle("live", live);
-  $("#export-date").textContent = new Date(CLUTCH_EXPORT.exported_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   initTabs();
   fillOrderForm();
   $("#order-product").addEventListener("change", syncOrderSizePrice);
